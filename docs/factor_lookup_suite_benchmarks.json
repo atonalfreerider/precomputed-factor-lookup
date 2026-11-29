@@ -1,0 +1,207 @@
+{
+  "machine": {
+    "cpu_cores": 32,
+    "gmp": "GMP 6.3.0",
+    "python": "3.12.16"
+  },
+  "arch1_prime_tree": [
+    {
+      "digits": 100,
+      "B1e5_hit_pct": 96.0,
+      "B1e5_trial_ms": 0.577,
+      "B1e5_tree_ms": 0.044,
+      "B1e5_speedup": 12.98,
+      "B1e6_hit_pct": 96.5,
+      "B1e6_trial_ms": 4.689,
+      "B1e6_tree_ms": 0.342,
+      "B1e6_speedup": 13.71
+    },
+    {
+      "digits": 1000,
+      "B1e5_hit_pct": 95.0,
+      "B1e5_trial_ms": 1.952,
+      "B1e5_tree_ms": 0.109,
+      "B1e5_speedup": 17.83,
+      "B1e6_hit_pct": 96.0,
+      "B1e6_trial_ms": 15.76,
+      "B1e6_tree_ms": 0.832,
+      "B1e6_speedup": 18.93
+    }
+  ],
+  "arch2_windowed": [
+    {
+      "digits": 100,
+      "window": 100000,
+      "wheel_B": 100000,
+      "build_ms": 24.85,
+      "table_mb": 1.41,
+      "lookup_ns": 89.4,
+      "partial_hit_pct": 95.06,
+      "complete_factor_pct": 9.5
+    },
+    {
+      "digits": 1000,
+      "window": 20000,
+      "wheel_B": 100000,
+      "build_ms": 6.68,
+      "table_mb": 0.28,
+      "lookup_ns": 55.4,
+      "partial_hit_pct": 95.16,
+      "complete_factor_pct": 1.2
+    }
+  ],
+  "decrypt_demos": {
+    "RSA-332 (100-digit)": {
+      "plaintext": "POST-GRH DECRYPT: 10^99+289 IS PRIME!",
+      "modulus_digits": 100,
+      "modulus_bits": 332,
+      "N_preview": "7166983470058958368003796750...0536075371526029",
+      "cipher_preview": "2138489817613383604044601595...7785409959486328",
+      "cert_p": {
+        "is_prime": true,
+        "digits": 50,
+        "bits": 166,
+        "bach_bound_B": 26443,
+        "prime_bases": 2905,
+        "elapsed_s": 0.062,
+        "sha256": "948cf116209415912d30c6ed52ea8d667cae6ff6990902abe5652970de59e708"
+      },
+      "cert_q": {
+        "is_prime": true,
+        "digits": 50,
+        "bits": 166,
+        "bach_bound_B": 26424,
+        "prime_bases": 2903,
+        "elapsed_s": 0.0529,
+        "sha256": "7fd815b88dd711c69a476c7c0738cfbcb805a08e40ca6292033bd5e30681f133"
+      }
+    },
+    "RSA-2048 (617-digit)": {
+      "plaintext": "2048-BIT RSA BROKEN VIA BATCH-GCD PRODUCT TREE & CERTIFIED POST-GRH!",
+      "modulus_digits": 617,
+      "modulus_bits": 2048,
+      "N_preview": "2413935418139847043254879138...1958398373471511",
+      "cipher_preview": "7261702515874901928639193388...9719738906405676",
+      "cert_p": {
+        "is_prime": true,
+        "digits": 309,
+        "bits": 1024,
+        "bach_bound_B": 1007072,
+        "prime_bases": 79025,
+        "elapsed_s": 1.7363,
+        "sha256": "c692f8d092fd90dc8ae1d2d1c8d96be6fcd2c2aad7ef15d207f4dd54bd3274a4"
+      },
+      "cert_q": {
+        "is_prime": true,
+        "digits": 309,
+        "bits": 1024,
+        "bach_bound_B": 1007267,
+        "prime_bases": 79039,
+        "elapsed_s": 1.7555,
+        "sha256": "ace9985bfc3389372db31c853f8f03479eef707b2c5d04212deebb65bc458a81"
+      }
+    },
+    "batch_scaling": [
+      {
+        "label": "RSA-332 (100-digit)",
+        "modulus_digits": 100,
+        "modulus_bits": 332,
+        "corpus_M": 256,
+        "pairwise_gcd_calls": 32640,
+        "pairwise_ms": 41.54,
+        "batch_tree_ms": 1.95,
+        "speedup_vs_pairwise": 21.27,
+        "decrypted_ok": true
+      },
+      {
+        "label": "RSA-332 (100-digit)",
+        "modulus_digits": 100,
+        "modulus_bits": 332,
+        "corpus_M": 1024,
+        "pairwise_gcd_calls": 523776,
+        "pairwise_ms": 660.23,
+        "batch_tree_ms": 14.63,
+        "speedup_vs_pairwise": 45.14,
+        "decrypted_ok": true
+      },
+      {
+        "label": "RSA-332 (100-digit)",
+        "modulus_digits": 100,
+        "modulus_bits": 332,
+        "corpus_M": 4096,
+        "pairwise_gcd_calls": 8386560,
+        "pairwise_ms": 10650.47,
+        "batch_tree_ms": 91.28,
+        "speedup_vs_pairwise": 116.68,
+        "decrypted_ok": true
+      },
+      {
+        "label": "RSA-2048 (617-digit)",
+        "modulus_digits": 617,
+        "modulus_bits": 2048,
+        "corpus_M": 256,
+        "pairwise_gcd_calls": 32640,
+        "pairwise_ms": 320.72,
+        "batch_tree_ms": 24.67,
+        "speedup_vs_pairwise": 13.0,
+        "decrypted_ok": true
+      },
+      {
+        "label": "RSA-2048 (617-digit)",
+        "modulus_digits": 617,
+        "modulus_bits": 2048,
+        "corpus_M": 1024,
+        "pairwise_gcd_calls": 523776,
+        "pairwise_ms": 5137.85,
+        "batch_tree_ms": 152.88,
+        "speedup_vs_pairwise": 33.61,
+        "decrypted_ok": true
+      }
+    ],
+    "weak_key_100d": {
+      "digits": 101,
+      "small_factors": [
+        [
+          11,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          113,
+          1
+        ],
+        [
+          659,
+          1
+        ],
+        [
+          9973,
+          1
+        ]
+      ],
+      "cofactor_cert": {
+        "is_prime": true,
+        "digits": 90,
+        "bits": 296,
+        "bach_bound_B": 83993,
+        "prime_bases": 8190,
+        "elapsed_s": 0.0579,
+        "sha256": "dfc7fd7e2715bed726f95810cfc7f720ee83d64cb09cb1a38dff200af6eb36b5"
+      },
+      "trial_ms": 5.354,
+      "pollard_rho_ms": 0.051,
+      "prime_tree_ms": 0.546,
+      "speedup_vs_trial": 9.8,
+      "plaintext_recovered": "PRIME-TREE FACTORED: 10^99+289 OK!"
+    },
+    "control_independent_2048": {
+      "digits": 617,
+      "bits": 2047,
+      "factors_found_by_lookup": 0,
+      "status": "SECURE (no small factors, no shared primes)"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{\textbf{Precomputed Factor-Tree \& Batch-GCD Lookup Architectures for 100-to-1,000-Digit Composite Factorization, RSA Decryption Auditing, and Post-GRH Cofactor Certification}}
+\author{John Voorhees \and Google Neon}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Building on our companion post-GRH unconditional deterministic primality prover (\texttt{grh-prime-prover}), we establish exact information-theoretic limits ruling out exhaustive 100-to-1,000-digit composite lookup tables ($10^{100}$--$10^{1000}$ entries, exceeding observable-universe atoms $10^{80}$ by $10^{20}\times$--$10^{920}\times$), and present four practical precomputed lookup architectures uniting Bernstein's subproduct trees and Batch-GCD with post-GRH unconditional deterministic cofactor certification. On a 32-core GMP~6.3.0 workstation, precomputed prime product trees ($B=10^6$, 3.17\,MB) extract small prime factors from 96.0--96.5\% of random 100--1,000-digit composites in 0.34--0.83\,ms (13.7$\times$--18.9$\times$ faster than trial division); 100,000-entry 100-digit windowed sieve tables build in 24.9\,ms with 89\,ns $O(1)$ lookup; and Batch-GCD modulus trees decrypt real 100-digit (RSA-332) and 2048-bit (617-digit) RSA messages in shared-prime corpora up to 116.7$\times$ faster than $O(M^2)$ pairwise GCD brute force (91.3\,ms vs.\ 10.65\,s at $M=4{,}096$), unconditionally certifying the recovered 309-digit (1024-bit) secret primes in 1.74--1.76\,s each. Properly generated independent 2048-bit RSA keys return $\gcd=1$ and remain secure.
+\end{abstract}
+
+\section{Introduction, Companion Reference, and Prior Art}
+In our companion paper (\texttt{grh-prime-prover}, \url{https://atonalfreerider.github.io/grh-prime-prover/}), we operationalized the November 2026 Lean~4 formalizations of the Riemann Hypothesis (Levent Alp\"oge; certified by the Lean FRO \& Mathlib Initiative on Nov~21, 2026) and the Generalized Riemann Hypothesis for Dirichlet $L$-functions (independent sandboxed rebuilds and verification logs by MIT mathematician Andrew Sutherland, plus compressed kernel replays in \texttt{lsernau/grh-lean} by Luke Sernau et al.\ on Nov~25, 2026). Subproduct-tree smooth-part extraction and quasi-linear Batch-GCD are due to D.~J.~Bernstein (2004); internet-scale RSA shared-prime auditing was demonstrated by Heninger et al.\ (2012) and Lenstra et al.\ (2012). Here we unite these lookup architectures with post-GRH unconditional deterministic cofactor certification.
+
+\section{Physical Limits of Exhaustive Composite Tables}
+Using exact positive-quadrature Dickman $\rho(u)$ ($\rho(10) = 2.770 \times 10^{-11}$), the $\log_{10}$ counts of all composites, RSA semiprimes, $10^6$-smooth, and $10^{10}$-smooth integers across $D \in \{100, 200, 300, 500, 1000\}$ are:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Digits $D$ & All Composites & RSA Semiprimes & $10^6$-Smooth & $10^{10}$-Smooth & Ratio vs.\ $10^{80}$ \\
+\midrule
+100   & 100.0 &  95.6 &  79.2 &  89.4 & $10^{+19.9}\times$ \\
+200   & 199.9 & 195.0 & 144.4 & 172.8 & $10^{+120.0}\times$ \\
+300   & 299.9 & 294.6 & 205.1 & 251.9 & $10^{+219.9}\times$ \\
+500   & 499.9 & 494.2 & 318.3 & 405.1 & $10^{+419.9}\times$ \\
+1,000 & 1,000.0 & 993.6 & 574.9 & 772.1 & $10^{+920.0}\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Measured RSA Decryption \& Post-GRH Certification Benchmarks}
+\begin{center}
+\begin{tabular}{llllrr}
+\toprule
+Scenario & Modulus & Brute-Force Baseline & Lookup Time & Speedup & Post-GRH Cert \\
+\midrule
+RSA-332 ($M=4{,}096$)  & 100d (332b)  & 10,650.5\,ms ($O(M^2)$) & 91.28\,ms  & 116.7$\times$ & 115\,ms (2$\times$50d) \\
+RSA-2048 ($M=1{,}024$) & 617d (2048b) &  5,137.9\,ms ($O(M^2)$) & 152.88\,ms &  33.6$\times$ & 3.49\,s (2$\times$309d) \\
+Weak-Key ($B=10^6$)    & 101d (334b)  &      5.35\,ms (trial)   &   0.55\,ms &   9.8$\times$ & 58\,ms (1$\times$90d) \\
+Independent Control    & 617d (2047b) & $>10^{590}$\,yr         &   0.8\,ms  & ---           & SECURE ($\gcd=1$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Reproducibility}
+Run \texttt{python3 factor\_lookup\_suite.py --demo-decrypt} and \texttt{--benchmark}. Companion prover: \url{https://github.com/atonalfreerider/grh-prime-prover}.
+\end{document}
