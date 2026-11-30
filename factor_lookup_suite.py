@@ -179,6 +179,18 @@ def prime_tree_extract(n: mpz, tree: list[list[mpz]]) -> tuple[list[tuple[int, i
     return factors, rem
 
 
+class PrimeProductTreeLookup:
+    """OOP wrapper for Algorithm 1: Precomputed Prime Subproduct-Tree Lookup."""
+
+    def __init__(self, bound_B: int = 10**6):
+        self.bound_B = int(bound_B)
+        self.primes = sieve_primes(self.bound_B)
+        self.tree = build_product_tree([mpz(p) for p in self.primes])
+
+    def extract(self, n: int | mpz) -> tuple[list[tuple[int, int]], mpz]:
+        return prime_tree_extract(mpz(n), self.tree)
+
+
 def trial_divide(n: mpz, primes: list[int]) -> tuple[list[tuple[int, int]], mpz]:
     factors = []
     rem = n
@@ -298,6 +310,14 @@ def batch_gcd_factor_corpus(moduli: list[mpz]) -> dict[int, tuple[mpz, mpz]]:
         if 1 < g < N:
             cracked[i] = (g, N // g)
     return cracked
+
+
+class BatchGCDModulusTree:
+    """OOP wrapper for Algorithm 3: O(M log^2 M) Batch-GCD Modulus Product-Tree Lookup."""
+
+    @staticmethod
+    def find_shared_factors(moduli: list[int | mpz]) -> dict[int, tuple[mpz, mpz]]:
+        return batch_gcd_factor_corpus([mpz(m) for m in moduli])
 
 
 def pairwise_gcd_bruteforce(moduli: list[mpz]) -> dict[int, tuple[mpz, mpz]]:
