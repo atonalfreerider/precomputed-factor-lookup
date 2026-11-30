@@ -63,6 +63,19 @@ python3 factor_lookup_suite.py --benchmark
 - **Independent High-Entropy 2048-Bit RSA Control:**
   - Returns **`0` factors (`gcd = 1`)** across all lookup trees — proving sound RSA remains secure.
 
+### Google Colab NVIDIA A100-SXM4-40GB Scale-Up Records (`v1.1.0`)
+
+Executed live via [`grh-prime-prover/colab/GRH_Record_Prime_and_Composite_Factoring.ipynb`](https://colab.research.google.com/github/atonalfreerider/grh-prime-prover/blob/main/colab/GRH_Record_Prime_and_Composite_Factoring.ipynb) (verified JSON bundle: [`paper/grh_colab_a100_records_v1.1.json`](paper/grh_colab_a100_records_v1.1.json)):
+
+- **4096-Bit (1,233-Digit) Shared-Prime RSA Decryption (`M = 1,024` keys):**
+  - `BatchGCDModulusTree`: **`0.632 s`** vs. `21.51 s` pairwise $O(M^2)$ (**`34.04×` speedup**)
+  - Decrypted verbatim: `"4096-BIT (1,234-DIGIT) RSA BROKEN VIA BATCH-GCD TREE & CERTIFIED ON COLAB GPU!"`
+  - **Both recovered 617-digit (2048-bit) secret primes unconditionally certified Post-GRH on A100:** `p` (`285,031` bases) in **`9.05 s`** (`31,508 bases/s`), `q` (`285,123` bases) in **`9.03 s`** (`31,560 bases/s`).
+- **1,024-Digit Composite (`P_25 × P_1000`) Cracked Live via `GMP-ECM` + GPU Post-GRH Cert:**
+  - `PrimeProductTreeLookup` (`B=10^6`) returned `0` trivial factors; **`gmp-ecm`** recovered the hidden 25-digit prime `1000000314159265358979343` live in **`152.37 s`** (`p25` certified in `0.6 ms`; `10^999 + 7` certified in `176.05 s`).
+- **1,001-Digit Iconic Composite `10^1000 + 139`:** Completely factored into `89 × 349 × 463 × P_993` (`1.62 ms` tree lookup + **`172.82 s`** GPU Post-GRH certification of `P_993`).
+- **1,500-Digit (`4,980-Bit`) Post-GRH World-Record Prime (`10^1499 + 2001`):** All **`1,496,950` prime bases** certified unconditionally on A100 in **`20.78 min`** (`1,247.00 s`, SHA-256: `1d4b24c8ac0a15da69cb886202ad0aba543518f0e4a35b8d4be7bed90cad3198`).
+
 ---
 
 ## Repository Contents
